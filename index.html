@@ -1,0 +1,598 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  .game { font-family: var(--font-sans); padding: 0.5rem 0; }
+  .frame { background: #1a1a1f; border-radius: var(--border-radius-lg); overflow: hidden; border: 0.5px solid var(--color-border-secondary); }
+
+  .title-screen { background: linear-gradient(180deg, #0a0a14 0%, #1a0a1a 100%); min-height: 480px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1.25rem; position: relative; overflow: hidden; }
+  .title-text { font-family: 'Georgia', serif; font-size: 30px; color: #f0e8d8; text-align: center; letter-spacing: 1px; margin-bottom: 8px; line-height: 1.25; z-index: 1; }
+  .title-text .highlight { color: #d4a574; font-style: italic; display: block; }
+  .title-sub { font-family: 'Courier New', monospace; color: #8a8a92; font-size: 13px; letter-spacing: 3px; text-align: center; margin-bottom: 1.5rem; z-index: 1; }
+  .play-btn { background: transparent; border: 2px solid #d4a574; color: #d4a574; padding: 18px 60px; font-family: 'Courier New', monospace; font-size: 18px; letter-spacing: 5px; cursor: pointer; transition: all 0.2s; z-index: 1; border-radius: 8px; font-weight: bold; }
+  .play-btn:active { background: #d4a574; color: #1a1a1f; transform: scale(0.97); }
+  .title-tagline { font-family: 'Georgia', serif; font-style: italic; color: #c8c3b8; font-size: 15px; text-align: center; margin: 1.5rem 0; max-width: 340px; line-height: 1.6; z-index: 1; }
+
+  .header { background: #0f0f13; padding: 13px 14px; border-bottom: 1px solid #2a2a32; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .case-title { font-family: 'Courier New', monospace; font-size: 13px; color: #d4a574; letter-spacing: 0.5px; font-weight: bold; }
+  .scene-num { font-family: 'Courier New', monospace; font-size: 11px; color: #8a8a92; white-space: nowrap; }
+
+  .stage { color: #e8e6e0; }
+  .scene-img-wrap { width: 100%; aspect-ratio: 5 / 3; background: #12121a; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .scene-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .convo-section { padding: 18px 15px; }
+  .convo-header { font-family: 'Courier New', monospace; font-size: 12px; color: #9a9aa2; letter-spacing: 1.5px; margin-bottom: 1rem; text-align: center; padding-bottom: 10px; border-bottom: 0.5px solid #2a2a32; font-weight: bold; }
+  .revisit-note { font-family: 'Courier New', monospace; font-size: 12px; color: #9a92e8; letter-spacing: 1px; text-align: center; margin-bottom: 0.9rem; padding: 8px 10px; background: rgba(127,119,221,0.10); border: 0.5px dashed #7f77dd; border-radius: var(--border-radius-md); }
+  .dialogue { display: flex; flex-direction: column; gap: 11px; min-height: 70px; }
+  .bubble { padding: 13px 16px; border-radius: var(--border-radius-md); max-width: 95%; font-size: 16.5px; line-height: 1.6; animation: slideIn 0.4s ease-out; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .bubble.them { background: rgba(212, 100, 130, 0.14); border-left: 3px solid #d46482; color: #f5dde4; align-self: flex-start; }
+  .bubble.me { background: rgba(212, 165, 116, 0.14); border-right: 3px solid #d4a574; color: #f5e4ce; align-self: flex-end; text-align: right; }
+  .bubble.boy { background: rgba(110, 160, 200, 0.14); border-left: 3px solid #6ea0c8; color: #d8e8f4; align-self: flex-start; }
+  .bubble.thought { background: rgba(127, 119, 221, 0.12); border: 1px dashed #7f77dd; color: #d6d2f8; align-self: flex-end; text-align: right; font-style: italic; }
+  .bubble.muttered { background: rgba(192, 57, 43, 0.12); border: 1px dashed #c0392b; color: #f4b0b0; align-self: flex-start; font-style: italic; font-size: 15px; }
+  .bubble .speaker { font-family: 'Courier New', monospace; font-size: 11px; letter-spacing: 1px; opacity: 0.85; margin-bottom: 4px; display: block; font-weight: bold; }
+  .bubble.them .speaker { color: #e87a98; }
+  .bubble.me .speaker { color: #e0b787; }
+  .bubble.boy .speaker { color: #84b4d8; }
+  .bubble.thought .speaker { color: #9a92e8; }
+  .bubble.muttered .speaker { color: #d65a4a; }
+  .bubble.narration { background: transparent; border: none; color: #d2cdc2; font-style: italic; font-family: 'Georgia', serif; align-self: center; max-width: 100%; text-align: center; font-size: 15.5px; line-height: 1.7; }
+  .bubble.narration.emphatic { color: #f08080; font-style: normal; font-weight: bold; letter-spacing: 2px; font-family: 'Courier New', monospace; font-size: 18px; }
+
+  .next-arrow { display: flex; justify-content: center; margin-top: 1.2rem; }
+  .arrow-btn { background: rgba(212, 165, 116, 0.12); border: 1.5px solid #d4a574; color: #e0b787; width: 100%; min-height: 58px; padding: 0 16px; border-radius: var(--border-radius-md); cursor: pointer; font-size: 16px; transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: 'Courier New', monospace; letter-spacing: 1px; font-weight: bold; }
+  .arrow-btn:active { background: rgba(212, 165, 116, 0.28); transform: scale(0.98); }
+  .skip-btn { background: transparent; border: 1px solid #7f77dd; color: #9a92e8; width: 100%; min-height: 46px; padding: 0 16px; border-radius: var(--border-radius-md); cursor: pointer; font-size: 14px; transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'Courier New', monospace; letter-spacing: 1px; margin-top: 9px; }
+  .skip-btn:active { background: rgba(127,119,221,0.2); }
+  .choices { display: flex; flex-direction: column; gap: 10px; margin-top: 1.2rem; padding-top: 1rem; border-top: 0.5px solid #2a2a32; }
+  .choice { background: rgba(255,255,255,0.05); border: 1px solid rgba(212, 165, 116, 0.35); color: #f0eee8; padding: 16px 15px; border-radius: var(--border-radius-md); cursor: pointer; font-size: 16px; text-align: left; transition: all 0.15s; font-family: inherit; line-height: 1.4; min-height: 58px; display: flex; align-items: center; }
+  .choice:active { background: rgba(212, 165, 116, 0.18); transform: scale(0.98); }
+  .choice.danger { border-color: rgba(192, 57, 43, 0.5); }
+  .choice.danger:active { background: rgba(192, 57, 43, 0.14); }
+  .choice.back { border-color: rgba(127, 119, 221, 0.5); }
+  .choice.back:active { background: rgba(127, 119, 221, 0.16); }
+  .choice.visited { opacity: 0.72; }
+  .choice .ico { color: #e0b787; margin-right: 11px; font-weight: bold; flex-shrink: 0; font-size: 17px; }
+  .choice.danger .ico { color: #e87a78; }
+  .choice.back .ico { color: #9a92e8; }
+  .choice .check { margin-left: auto; color: #8fd89f; font-size: 13px; font-family: 'Courier New', monospace; flex-shrink: 0; padding-left: 8px; }
+
+  .clues-bar { background: #0f0f13; border-top: 1px solid #2a2a32; padding: 11px 14px; display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+  .clues-label { font-size: 12px; color: #8a8a92; font-family: 'Courier New', monospace; letter-spacing: 1px; font-weight: bold; }
+  .clue { background: rgba(212, 165, 116, 0.18); color: #e0b787; padding: 5px 11px; border-radius: 12px; font-size: 12.5px; border: 0.5px solid rgba(212, 165, 116, 0.35); animation: pop 0.4s ease; }
+  @keyframes pop { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  .code-lock { background: rgba(255,255,255,0.04); border: 1.5px solid #d4a574; border-radius: var(--border-radius-md); padding: 20px 15px; margin: 13px 0; text-align: center; }
+  .code-lock-title { font-family: 'Courier New', monospace; color: #e0b787; font-size: 13px; letter-spacing: 2px; margin-bottom: 14px; line-height: 1.5; font-weight: bold; }
+  .code-input { width: 100%; max-width: 240px; height: 58px; background: #0f0f13; border: 1.5px solid #d4a574; color: #e0b787; text-align: center; font-family: 'Courier New', monospace; font-size: 28px; letter-spacing: 10px; padding: 0 10px; border-radius: 8px; margin: 0 auto; display: block; font-weight: bold; }
+  .code-btns { display: flex; gap: 9px; margin-top: 14px; }
+  .code-submit { flex: 1; background: #d4a574; color: #1a1a1f; border: none; min-height: 52px; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: 'Courier New', monospace; letter-spacing: 1px; font-size: 15px; }
+  .code-submit:active { transform: scale(0.98); }
+  .code-submit.ghost { background: transparent; color: #9a92e8; border: 1px solid #7f77dd; }
+  .code-msg { font-family: 'Courier New', monospace; font-size: 14px; margin-top: 11px; min-height: 18px; font-weight: bold; }
+  .code-msg.err { color: #e87a78; }
+  .code-msg.ok { color: #8fd89f; }
+  .code-hint { font-size: 13px; margin-top: 11px; font-family: 'Courier New', monospace; }
+
+  .combat-stats { display: flex; gap: 10px; margin: 13px 0; }
+  .stat-bar { flex: 1; background: rgba(0,0,0,0.35); border-radius: var(--border-radius-md); padding: 11px 11px; }
+  .stat-name { font-family: 'Courier New', monospace; font-size: 12px; letter-spacing: 1px; margin-bottom: 6px; font-weight: bold; }
+  .stat-name.emma { color: #e0b787; }
+  .stat-name.adela { color: #e87a78; }
+  .hp-bar { height: 12px; background: #2a1a1a; border-radius: 6px; overflow: hidden; }
+  .hp-fill { height: 100%; transition: width 0.5s; }
+  .hp-fill.emma { background: linear-gradient(90deg, #d4a574, #f0c894); }
+  .hp-fill.adela { background: linear-gradient(90deg, #c0392b, #e57373); }
+  .hp-text { font-family: 'Courier New', monospace; font-size: 13px; margin-top: 5px; font-weight: bold; }
+  .hp-text.emma { color: #e0b787; }
+  .hp-text.adela { color: #e87a78; }
+  .combat-log { background: rgba(0,0,0,0.35); border-radius: var(--border-radius-md); padding: 12px 14px; font-size: 15px; font-style: italic; color: #c8c3b8; font-family: Georgia,serif; min-height: 54px; line-height: 1.6; }
+
+  .ending-screen { padding: 2.5rem 1.5rem; text-align: center; min-height: 480px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ending-screen.bad { background: linear-gradient(180deg, #1a0a0a 0%, #0a0a0a 100%); }
+  .ending-screen.good { background: linear-gradient(180deg, #0a1a14 0%, #0a0a0a 100%); }
+  .ending-stamp { padding: 13px 30px; font-family: 'Courier New', monospace; font-size: 23px; letter-spacing: 4px; transform: rotate(-4deg); margin-bottom: 1.4rem; font-weight: bold; }
+  .ending-stamp.bad { border: 3px solid #c0392b; color: #e57373; }
+  .ending-stamp.good { border: 3px solid #81c784; color: #8fd89f; }
+  .ending-msg { font-family: 'Georgia', serif; font-style: italic; color: #ddd8cc; font-size: 15.5px; line-height: 1.7; margin-bottom: 1.6rem; max-width: 360px; white-space: pre-line; }
+  .restart-btn { background: transparent; border: 1.5px solid #d4a574; color: #e0b787; padding: 16px 36px; font-family: 'Courier New', monospace; font-size: 15px; letter-spacing: 2px; cursor: pointer; border-radius: 8px; min-height: 54px; font-weight: bold; }
+  .restart-btn:active { background: #d4a574; color: #1a1a1f; }
+
+  .img-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; background: linear-gradient(135deg, #1a1a26 0%, #0f0f1a 100%); padding: 1rem; text-align: center; }
+  .img-placeholder .ph-icon { font-size: 42px; opacity: 0.55; }
+  .img-placeholder .ph-name { font-family: 'Courier New', monospace; color: #e0b787; font-size: 14px; letter-spacing: 1.5px; font-weight: bold; }
+  .img-placeholder .ph-hint { font-family: 'Courier New', monospace; color: #8a8a92; font-size: 11.5px; letter-spacing: 0.5px; max-width: 90%; line-height: 1.5; }
+  .img-placeholder .ph-size { font-family: 'Courier New', monospace; color: #5a5a62; font-size: 10.5px; margin-top: 4px; }
+</style>
+
+<div class="game">
+  <h2 class="sr-only">Detektívka strateného chlapca — mystery hra s väčším písmom pre telefón.</h2>
+  <div class="frame" id="frame"><div id="stage"></div></div>
+</div>
+
+<script>
+// ╔══════════════════════════════════════════════════════════╗
+// ║  🖼️  SEM VLOŽ SVOJE VLASTNÉ OBRÁZKY                       ║
+// ║  VŠETKY obrázky: 800 × 480 px (pomer 5:3, JPG)            ║
+// ║  POZOR: použi PRIAMY link na obrázok (i.imgur.com/....jpg)║
+// ║  nie link na album/stránku!                               ║
+// ╚══════════════════════════════════════════════════════════╝
+const customImages = {
+  title:            "",  // OBRÁZOK: titulná obrazovka hry
+  cozy_evening:     "https://i.imgur.com/L4jF0Ts.jpeg",  // OBRÁZOK: Emma v deke, víno, kniha, krb
+  knocking:         "https://i.imgur.com/VgTOzLB.jpeg",  // OBRÁZOK: tmavé vstupné dvere domu
+  woman_at_door:    "https://i.imgur.com/LdUKEQh.jpeg",  // OBRÁZOK: premoknutá zvláštna žena vo dverách
+  zlomila_intro:    "https://i.imgur.com/x52dGz6.jpeg",  // OBRÁZOK: Zlomila si vydýchne, predstaví sa
+  forest_start:     "https://i.imgur.com/bGDBjDE.jpeg",  // OBRÁZOK: starý les v hmle, auto
+  yellow_pants:     "https://i.imgur.com/qUadbhj.jpeg",  // OBRÁZOK: žlté detské tepláky v tráve
+  deep_forest:      "https://i.imgur.com/J5JGoO2.jpeg",  // OBRÁZOK: chata + kôlňa + schody do pivnice
+  cabin_main:       "https://i.imgur.com/B9xYuaa.jpeg",  // OBRÁZOK: vnútro chaty, obrazy jedla, fľaše
+  right_room:       "https://i.imgur.com/TYIw7RY.jpeg",  // OBRÁZOK: zamknuté dvere + číselná klávesnica
+  left_room:        "https://i.imgur.com/1Dhj205.jpeg",  // OBRÁZOK: fľaše, rádio, plyšový medveď bez oka
+  shed_inside:      "https://i.imgur.com/62RAAju.jpeg",  // OBRÁZOK: kôlňa, skrinka, papier s kódom 13-7-2
+  cellar_inside:    "https://i.imgur.com/1PekKTs.jpeg",  // OBRÁZOK: pivnica, blikajúca žiarovka, predmety
+  door_opening:     "https://i.imgur.com/YmdGFtQ.jpeg",  // OBRÁZOK: zamknuté dvere sa otvárajú, tma za nimi
+  tomas_reveal:     "https://i.imgur.com/wiZxpg4.jpeg",  // OBRÁZOK: Tomáš v tme, uväznený chlapec
+  adela_reveal:     "https://i.imgur.com/kkbmPLr.jpeg",  // OBRÁZOK: Zlomila si dáva dole masku — je to ADELA
+  combat_scene:     "https://i.imgur.com/BdkMIUj.jpeg",  // OBRÁZOK: súboj Emma vs Adela
+  bad_ending:       "",  // OBRÁZOK: zlý koniec — Emma porazená
+  good_ending:      "https://i.imgur.com/oRGxVu1.jpeg",  // OBRÁZOK: dobrý koniec — Emma víťazí, Tomáš zachránený
+  declined_ending:  "https://i.imgur.com/fAmu7sA.jpeg",  // OBRÁZOK: koniec po odmietnutí
+};
+// ╚══════════════════════════════════════════════════════════╝
+
+const state = {
+  screen: 'title', dialogueIndex: 0,
+  hp: { emma: 100, adela: 100 },
+  clues: [], hasCode: false, combatLog: '',
+  visited: {}, skipMode: false,
+};
+const DOOR_CODE = '1372';
+
+function img(key, cfg) {
+  cfg = cfg || {};
+  if (customImages[key] && customImages[key].trim() !== '') {
+    return `<img class="scene-photo" src="${customImages[key]}" alt="${key}">`;
+  }
+  return `<div class="img-placeholder">
+    <div class="ph-icon">${cfg.icon || '🖼️'}</div>
+    <div class="ph-name">${(cfg.name || key).toUpperCase()}</div>
+    <div class="ph-hint">${cfg.hint || 'sem vlož svoj obrázok'}</div>
+    <div class="ph-size">800 × 480 px</div>
+  </div>`;
+}
+
+const scenes = {
+  cozy_evening: {
+    img: 'cozy_evening', imgIcon: '🌧️', imgHint: 'Emma v deke s vínom pri krbe',
+    header: '— DAŽDIVÝ VEČER —',
+    dialogue: [
+      { type: 'narration', text: 'Vonku husto pršalo. Kvapky dažďa narážali do okien starého domu a vietor sa opieral do stromov ako hladný tieň.' },
+      { type: 'narration', text: 'Emma sedela vo svojej obývačke zabalená v deke. V jednej ruke pohár červeného vína, v druhej starú detektívnu knihu. V krbe ticho praskalo drevo.' },
+      { type: 'narration', text: 'Bol to jeden z tých vzácnych večerov, keď mala konečne pokoj.\n\nA potom sa to ozvalo.' },
+      { type: 'narration', text: 'BUCH. BUCH. BUCH.', emphatic: true },
+      { type: 'narration', text: 'Niekto silno klopal na dvere.' },
+    ],
+    continueLabel: 'Zdvihnúť pohľad od knihy', nextScene: 'knocking'
+  },
+  knocking: {
+    img: 'knocking', imgIcon: '🚪', imgHint: 'Tmavé dvere domu',
+    header: '— KTO KLOPE V NOCI? —',
+    dialogue: [
+      { type: 'narration', text: 'Emma strhla pohľad od knihy. Srdce jej na chvíľu stuhlo.' },
+      { type: 'thought', name: 'EMMA (pre seba)', text: '"Kto by už len prišiel v takúto nočnú hodinu?"' },
+      { type: 'narration', text: 'Klopanie sa zopakovalo.' },
+      { type: 'narration', text: 'BUCH. BUCH. BUCH.', emphatic: true },
+      { type: 'narration', text: 'Emma pomaly vstala z kresla. Opatrne položila pohár na stôl a vydala sa ku dverám.' },
+    ],
+    continueLabel: 'Otvoriť dvere', nextScene: 'woman_at_door'
+  },
+  woman_at_door: {
+    img: 'woman_at_door', imgIcon: '🌧️', imgHint: 'Premoknutá zvláštna žena vo dverách',
+    header: '— NEČAKANÁ NÁVŠTEVA —',
+    dialogue: [
+      { type: 'narration', text: 'Keď ich otvorila, uvidela zvláštnu ženu. Nízka, zavalitá a celá premoknutá od dažďa. Jej tvár pôsobila zvláštne — akoby ju Emma už niekedy videla, no nevedela si spomenúť kde.' },
+      { type: 'thought', name: 'EMMA (pre seba)', text: '"Niekoho mi pripomína…"' },
+      { type: 'narration', text: 'Ale zároveň na tej žene bolo niečo neprirodzené.' },
+      { type: 'them', name: 'ŽENA', text: '"Prosím… veľmi vás prosím…\nDozvedela som sa, že ste najlepšia detektívka v meste."' },
+      { type: 'them', name: 'ŽENA', text: '"Môj syn zmizol."' },
+      { type: 'narration', text: 'Emma zostala ticho. Žena spravila krok bližšie.' },
+      { type: 'them', name: 'ŽENA', text: '"Prosím… pomôžte mi ho nájsť."' },
+    ],
+    finalChoices: [
+      { txt: '"Áno. Pomôžem vám."', go: 'zlomila_intro', ico: '►' },
+      { txt: '"Nie. Mám svojich problémov dosť."', go: 'declined', ico: '✗', danger: true },
+    ]
+  },
+  zlomila_intro: {
+    img: 'zlomila_intro', imgIcon: '😔', imgHint: 'Zlomila sa predstaví',
+    header: '— POSLEDNÁ NÁDEJ —',
+    dialogue: [
+      { type: 'narration', text: 'Žena si vydýchla. Potom sa pomaly predstavila.' },
+      { type: 'them', name: 'ŽENA', text: '"Volám sa Zlomila."' },
+      { type: 'narration', text: 'Na chvíľu sa odmlčí a pozrie Emme priamo do očí.' },
+      { type: 'them', name: 'ZLOMILA', text: '"Zaveziem vás na miesto, kde som svojho syna videla naposledy."' },
+    ],
+    continueLabel: 'Nasadnúť do auta', nextScene: 'forest_start'
+  },
+  forest_start: {
+    img: 'forest_start', imgIcon: '🌫️', imgHint: 'Starý les v hmle',
+    header: '— ZAČIATOK LESA —',
+    dialogue: [
+      { type: 'narration', text: 'O niekoľko minút neskôr zastavia pri starom lese na okraji mesta. Vzduch je studený a medzi stromami sa pomaly prevaľuje hmla. Les pôsobí neprirodzene ticho.' },
+      { type: 'narration', text: 'Emma vystúpi z auta a začne sa rozhliadať. Po chvíli sa otočí na Zlomilu.' },
+      { type: 'me', name: 'EMMA', text: '"Mohli by ste mi pomôcť hľadať stopy."' },
+      { type: 'narration', text: 'Zlomila prikývne. Ticho si však niečo zamrmle popod nos.' },
+      { type: 'muttered', name: 'ZLOMILA (zamrmle si)', text: '"…aj tak je už neskoro, detektívka…"' },
+      { type: 'narration', text: 'Emma to začuje, no nerozumie jej. Neopýta sa.' },
+    ],
+    continueLabel: 'Prehľadávať okolie', nextScene: 'yellow_pants'
+  },
+  yellow_pants: {
+    img: 'yellow_pants', imgIcon: '👕', imgHint: 'Žlté detské tepláky v tráve',
+    header: '— PRVÁ STOPA —',
+    dialogue: [
+      { type: 'narration', text: 'Emma chvíľu prehľadáva okolie, až zrazu niečo nájde v tráve.' },
+      { type: 'me', name: 'EMMA', text: '"Počkajte…"' },
+      { type: 'narration', text: 'Zodvihne kus oblečenia. Sú to žlté detské tepláky. Emma sa pozrie na Zlomilu.' },
+      { type: 'me', name: 'EMMA', text: '"Je možné, že patria vášmu synovi?"' },
+      { type: 'them', name: 'ZLOMILA', text: '"Áno… áno! To sú jeho tepláky! Presne tie mal oblečené, keď zmizol!"' },
+      { type: 'me', name: 'EMMA', text: '"Nezostáva nám nič iné, len ho ísť hľadať dovnútra."' },
+      { type: 'muttered', name: 'ZLOMILA (zašomre, usmeje sa)', text: '"…presne tam ťa potrebujem dostať…"' },
+      { type: 'them', name: 'ZLOMILA', text: '"Máš pravdu… možno ho niekto naháňal a schoval sa v lese. Mali by sme pokračovať."' },
+      { type: 'thought', name: 'EMMA (v duchu)', text: '"Naozaj mi na tomto všetkom niečo nesedí.\nBudem si na ňu dávať pozor."' },
+    ],
+    addClue: 'Žlté tepláky',
+    continueLabel: 'Vydať sa hlbšie do lesa', nextScene: 'deep_forest'
+  },
+  deep_forest: {
+    img: 'deep_forest', imgIcon: '🏚️', imgHint: 'Chata + kôlňa + schody do pivnice',
+    header: '— HLBŠIE V LESE —',
+    dialogue: [
+      { type: 'narration', text: 'Po niekoľkých minútach blúdenia narazia na starú schátranú chatu. Vedľa nej stojí polorozpadnutá kôlňa. Pod chatou vedú drevené schody do pivnice.' },
+      { type: 'narration', text: 'Miesto pôsobí opustene… no zároveň akoby tam niekto stále býval. Emma cíti zvláštny nepokoj.' },
+      { type: 'thought', name: 'EMMA (v duchu)', text: '"Niečo mi hovorí, že práve tu sa ten chlapec skrýva."' },
+    ],
+    revisitText: 'Emma znova stojí pred chatou, kôlňou a schodmi do pivnice. Kam sa pozrie?',
+    choices: [
+      { txt: 'Pozrieť sa do CHATY', go: 'cabin_main', ico: '🏚️' },
+      { txt: 'Pozrieť sa do KÔLNE', go: 'shed_inside', ico: '🪵' },
+      { txt: 'Pozrieť sa do PIVNICE', go: 'cellar_inside', ico: '🪜' },
+    ]
+  },
+  cabin_main: {
+    img: 'cabin_main', imgIcon: '🖼️', imgHint: 'Vnútro chaty, obrazy jedla, fľaše',
+    header: '— VNÚTRO CHATY —',
+    dialogue: [
+      { type: 'narration', text: 'Emma so Zlomilou pomaly vstúpia dovnútra. Podlaha vŕzga pod každým krokom.' },
+      { type: 'narration', text: 'Na stenách visia zvláštne obrazy jedla — pokazené mäso, roztečené ovocie a deformované tváre ľudí pri stole.' },
+      { type: 'narration', text: 'Na stole leží niekoľko prázdnych fliaš od alkoholu. Niektoré sú ešte mokré. Akoby tu niekto pil len pred chvíľou.' },
+      { type: 'narration', text: 'Emma sa zamračí, no nič nepovie.' },
+    ],
+    revisitText: 'Emma je opäť v hlavnej miestnosti chaty. Ktoré dvere otvorí?',
+    choices: [
+      { txt: 'Otvoriť PRAVÉ dvere', go: 'right_room', ico: '➡' },
+      { txt: 'Otvoriť ĽAVÉ dvere', go: 'left_room', ico: '⬅' },
+      { txt: 'Vrátiť sa von', go: 'deep_forest', ico: '🚪', back: true },
+    ]
+  },
+  right_room: {
+    img: 'right_room', imgIcon: '🔢', imgHint: 'Zamknuté dvere + číselná klávesnica',
+    header: '— PRAVÉ DVERE —',
+    dialogue: [
+      { type: 'narration', text: 'Emma otvorí dvere a vojde do malej tmavej miestnosti. Na konci sú ďalšie dvere. Sú zamknuté. Vedľa nich stará číselná klávesnica.' },
+      { type: 'narration', text: 'Emma si kľakne ku klávesnici.' },
+      { type: 'me', name: 'EMMA', text: '"Na otvorenie potrebujeme kód. Pravdepodobne si ho majiteľ niekde zapísal.\n\nMusíme tie dvere otvoriť. Možno sú za nimi ďalšie stopy."' },
+      { type: 'narration', text: 'Zlomila sa na chvíľu zarazí.' },
+      { type: 'them', name: 'ZLOMILA', text: '"Veď predsa ten kód je—"' },
+      { type: 'narration', text: 'Zrazu stíchne.' },
+      { type: 'them', name: 'ZLOMILA', text: '"Teda… neviem. Budeme ho musieť nájsť."' },
+      { type: 'thought', name: 'EMMA (v duchu)', text: '"Ako mohla vedieť, že tam vôbec nejaký kód je?\nNiečo na nej nesedí."' },
+    ],
+    revisitText: 'Emma znova stojí pri zamknutých dverách s číselnou klávesnicou.',
+    showCodeInput: true, codeBack: 'cabin_main'
+  },
+  left_room: {
+    img: 'left_room', imgIcon: '🧸', imgHint: 'Fľaše, rádio, plyšový medveď',
+    header: '— ĽAVÉ DVERE —',
+    dialogue: [
+      { type: 'narration', text: 'V miestnosti je silný zápach alkoholu. Na zemi sú rozhádzané fľaše. Staré rádio hrá tichú pokazenú hudbu.' },
+      { type: 'narration', text: 'Na stole leží polozhnité jedlo a starý plyšový medveď bez oka. Na stenách sú zvláštne škrabance.' },
+      { type: 'narration', text: 'Emma sa pomaly rozhliada. Niečo jej hovorí, že tu niekto bol ešte veľmi nedávno.' },
+    ],
+    addClue: 'Plyšový medveď',
+    revisitText: 'Emma sa znova rozhliada po ľavej miestnosti. Tu už nič nové nie je.',
+    choices: [
+      { txt: 'Späť do hlavnej miestnosti', go: 'cabin_main', ico: '⬅', back: true },
+    ]
+  },
+  shed_inside: {
+    img: 'shed_inside', imgIcon: '🪵', imgHint: 'Kôlňa, skrinka, papier s kódom',
+    header: '— KÔLŇA —',
+    dialogue: [
+      { type: 'narration', text: 'Emma otvorí staré dvere kôlne. Vo vnútri je tma a silný pach dreva a benzínu. V rohu stojí stará skrinka.' },
+      { type: 'narration', text: 'Emma ju otvorí. Vo vnútri nájde zamastený papier. Na papieri je napísané:' },
+      { type: 'narration', text: '13 — 7 — 2', emphatic: true },
+      { type: 'narration', text: 'Emma papier schová do vrecka.' },
+      { type: 'thought', name: 'EMMA (v duchu)', text: '"Toto bude pravdepodobne kód od zamknutých dverí."' },
+      { type: 'narration', text: 'Zlomila sa na papier zvláštne pozrie… akoby ho už niekedy videla.' },
+    ],
+    addClue: 'KÓD: 13-7-2', setHasCode: true,
+    revisitText: 'Emma už kód z kôlne má (13-7-2). Skrinka je prázdna.',
+    choices: [
+      { txt: 'Vrátiť sa von', go: 'deep_forest', ico: '⬅', back: true },
+      { txt: 'Ísť k zamknutým dverám v chate', go: 'right_room', ico: '➡' },
+    ]
+  },
+  cellar_inside: {
+    img: 'cellar_inside', imgIcon: '🪜', imgHint: 'Pivnica, blikajúca žiarovka, predmety',
+    header: '— PIVNICA —',
+    dialogue: [
+      { type: 'narration', text: 'Emma pomaly otvorí staré drevené dvere vedúce do pivnice. Schody pod jej nohami hlasno vŕzgajú.' },
+      { type: 'narration', text: 'Čím hlbšie schádza, tým silnejší cíti zvláštny zápach — zmes vlhkosti, alkoholu a niečoho nepríjemného.' },
+      { type: 'narration', text: 'Pivnica je osvetlená len slabou žltou žiarovkou, ktorá neustále bliká. Po miestnosti sú rozhádzané zvláštne predmety.' },
+      { type: 'narration', text: 'Na starom stole ležia kovové putá, kožené remene, roztrhané kusy oblečenia a prázdne fľaše od alkoholu.' },
+      { type: 'narration', text: 'Emma sa zamračí. Celé miesto pôsobí neprirodzene. Akoby sa tu dialo niečo, čo malo zostať skryté.' },
+      { type: 'narration', text: 'Zlomila ostane ticho stáť pri schodoch. Nezdá sa byť prekvapená. Emma si to všimne.' },
+      { type: 'thought', name: 'EMMA (v duchu)', text: '"Ak sa tu naozaj skrýval jej syn… čo je potom toto miesto?\nA prečo sa Zlomila tvári, akoby o tom už vedela?"' },
+    ],
+    addClue: 'Desivá pivnica',
+    revisitText: 'Emma je opäť v desivej pivnici. Viac sa tu už nedá objaviť.',
+    choices: [
+      { txt: 'Vrátiť sa späť', go: 'deep_forest', ico: '⬅', back: true },
+    ]
+  },
+  door_opening: {
+    img: 'door_opening', imgIcon: '🚪', imgHint: 'Dvere sa otvárajú, tma za nimi',
+    header: '— OTVORENIE DVERÍ —',
+    dialogue: [
+      { type: 'narration', text: 'Emma pomaly zadá kód: 13 — 7 — 2.' },
+      { type: 'narration', text: 'Dvere sa s tichým vŕzganím otvoria. Z vnútra je tma.' },
+      { type: 'narration', text: 'A potom sa ozve hlas.' },
+      { type: 'boy', name: 'TOMÁŠ (z tmy)', text: '"Emma! Emma!!! To ona ma tu uväznila! To všetko bola ona!"' },
+      { type: 'narration', text: 'Emma sa zarazí. Pomaly sa otočí. Zlomila stojí za ňou. Usmieva sa — ale nepriateľsky.' },
+    ],
+    continueLabel: 'Čo sa to deje?!', nextScene: 'tomas_reveal'
+  },
+  tomas_reveal: {
+    img: 'tomas_reveal', imgIcon: '😨', imgHint: 'Tomáš v tme, uväznený chlapec',
+    header: '— ZVRAT —',
+    dialogue: [
+      { type: 'them', name: 'ZLOMILA', text: '"Toto bol celý čas môj plán. Nikdy žiaden stratený chlapec."' },
+      { type: 'narration', text: 'Emma sa pomaly otočí do tmy. Tam stojí chlapec. Oči sa jej pomaly prispôsobujú tme.' },
+      { type: 'me', name: 'EMMA', text: '"Tomáš… si to ty?"' },
+      { type: 'boy', name: 'TOMÁŠ', text: '"Áno… a hento nie je Zlomila… je to…"' },
+      { type: 'narration', text: 'Emma sa prudko otočí späť. Zlomila si dáva dole masku.' },
+    ],
+    continueLabel: 'Kto je to?!', nextScene: 'adela_reveal'
+  },
+  adela_reveal: {
+    img: 'adela_reveal', imgIcon: '🎭', imgHint: 'Zlomila si dáva dole masku — je to ADELA',
+    header: '— ADELA —',
+    dialogue: [
+      { type: 'them', name: '???', text: '"Adela."' },
+      { type: 'thought', name: 'EMMA (v duchu)', text: '"Vedela som to… tá špekáčková postava mi niekoho pripomínala…"' },
+      { type: 'them', name: 'ADELA', text: '"Teraz vás tu mám oboch… presne ako som plánovala.\n\nHahahahaha."' },
+      { type: 'narration', text: 'Emma sa postaví do bojového postoja.' },
+    ],
+    continueLabel: 'Postaviť sa Adele', nextScene: 'combat'
+  },
+  combat: { img: 'combat_scene', imgIcon: '⚔️', imgHint: 'Súboj Emma vs Adela', isCombat: true },
+};
+
+function render() {
+  const stage = document.getElementById('stage');
+
+  if (state.screen === 'title') {
+    const t = customImages.title && customImages.title.trim() !== ''
+      ? `<img src="${customImages.title}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.4;" alt="title">` : '';
+    stage.innerHTML = `
+      <div class="title-screen">${t}
+        <div class="title-sub">─── PRÍPAD Č. 001 ───</div>
+        <div class="title-text">Detektívka<span class="highlight">strateného chlapca</span></div>
+        <div class="title-tagline">"Niekedy sa za prosbou o pomoc skrýva niečo oveľa temnejšie…"</div>
+        <button class="play-btn" onclick="goTo('cozy_evening')">► HRAJ ◄</button>
+      </div>`;
+    return;
+  }
+  if (state.screen === 'declined') {
+    const i = img('declined_ending', { icon: '🌧️', name: 'KONIEC', hint: 'po odmietnutí' });
+    stage.innerHTML = `
+      <div class="ending-screen bad">
+        <div class="scene-img-wrap" style="margin-bottom:1.4rem;border-radius:var(--border-radius-md);">${i}</div>
+        <div class="ending-stamp bad">KONIEC HRY</div>
+        <div class="ending-msg">Obrazovka stmavla.\n\nŽena bez slova prikývla a zmizla v daždi.\nPríbeh, ktorý mohol byť, sa nikdy nezačal.</div>
+        <button class="restart-btn" onclick="restart()">↻ Hrať znovu</button>
+      </div>`;
+    return;
+  }
+  if (state.screen === 'bad_ending') {
+    const i = img('bad_ending', { icon: '💀', name: 'PORAZENÁ', hint: 'Emma prehrala' });
+    stage.innerHTML = `
+      <div class="ending-screen bad">
+        <div class="scene-img-wrap" style="margin-bottom:1.4rem;border-radius:var(--border-radius-md);">${i}</div>
+        <div class="ending-stamp bad">PORAZENÁ</div>
+        <div class="ending-msg">Adela bola tentoraz rýchlejšia.\n\nEmma klesla k zemi. Ale Emma sa nikdy nevzdáva nadlho…\n\nSkús to znova.</div>
+        <button class="restart-btn" onclick="restart()">↻ Skúsiť znova</button>
+      </div>`;
+    return;
+  }
+  if (state.screen === 'good_ending') {
+    const i = img('good_ending', { icon: '🏆', name: 'VÍŤAZSTVO', hint: 'Emma víťazí, Tomáš zachránený' });
+    stage.innerHTML = `
+      <div class="ending-screen good">
+        <div class="scene-img-wrap" style="margin-bottom:1.4rem;border-radius:var(--border-radius-md);">${i}</div>
+        <div class="ending-stamp good">EMMA VYHRALA</div>
+        <div class="ending-msg">Adela padla na zem.\n\n"Moja mrštnosť zvíťazila nad tvojou váhou. Vždy si bola nemotorná," povedala Emma.\n\n"Aj tak… mám väčšie cecky…" vydýchla Adela naposledy.\n\nTomáš sa pozrel na Emmu: "Emmi… ty si moja hrdinka. Už nikdy ťa nezradím."\n\nEmma sa naňho pozrela chladne: "To by som ti radila."\n\nEmma vyhrala. Veď ona vždy vyhrá.</div>
+        <button class="restart-btn" onclick="restart()">↻ Hrať znovu</button>
+      </div>`;
+    return;
+  }
+
+  const s = scenes[state.screen];
+  if (!s) return;
+  if (s.isCombat) { renderCombat(s); return; }
+
+  const isRevisit = state.visited[state.screen] && s.dialogue;
+  const showDialogue = s.dialogue && !state.skipMode;
+
+  let dHTML = '';
+  if (showDialogue) {
+    const visible = s.dialogue.slice(0, state.dialogueIndex + 1);
+    visible.forEach(d => {
+      if (d.type === 'narration') dHTML += `<div class="bubble narration ${d.emphatic?'emphatic':''}">${d.text.replace(/\n/g,'<br>')}</div>`;
+      else if (d.type === 'them') dHTML += `<div class="bubble them"><span class="speaker">${d.name}</span>${d.text.replace(/\n/g,'<br>')}</div>`;
+      else if (d.type === 'me') dHTML += `<div class="bubble me"><span class="speaker">${d.name}</span>${d.text.replace(/\n/g,'<br>')}</div>`;
+      else if (d.type === 'boy') dHTML += `<div class="bubble boy"><span class="speaker">${d.name}</span>${d.text.replace(/\n/g,'<br>')}</div>`;
+      else if (d.type === 'thought') dHTML += `<div class="bubble thought"><span class="speaker">${d.name}</span>${d.text.replace(/\n/g,'<br>')}</div>`;
+      else if (d.type === 'muttered') dHTML += `<div class="bubble muttered"><span class="speaker">${d.name}</span>${d.text.replace(/\n/g,'<br>')}</div>`;
+    });
+  } else if (state.skipMode && s.revisitText) {
+    dHTML = `<div class="bubble narration">${s.revisitText}</div>`;
+  }
+
+  const allShown = !s.dialogue || state.skipMode || state.dialogueIndex >= s.dialogue.length - 1;
+
+  let aHTML = '';
+  if (showDialogue && !allShown) {
+    aHTML = `<div class="next-arrow"><button class="arrow-btn" onclick="nextDialogue()">▶ ĎALEJ</button></div>`;
+    if (isRevisit) {
+      aHTML += `<button class="skip-btn" onclick="skipDialogue()">⏩ PRESKOČIŤ — toto už poznám</button>`;
+    }
+  } else if (s.showCodeInput) {
+    aHTML = `
+      <div class="code-lock">
+        <div class="code-lock-title">⚿ ČÍSELNÁ KLÁVESNICA<br>ZADAJ KÓD</div>
+        <input type="text" class="code-input" id="code-input" maxlength="4" placeholder="1372" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+        <div class="code-msg" id="code-msg"></div>
+        <div class="code-btns">
+          <button class="code-submit" onclick="submitCode()">ODOMKNÚŤ</button>
+          <button class="code-submit ghost" onclick="goTo('${s.codeBack}')">SPÄŤ</button>
+        </div>
+        ${state.hasCode
+          ? '<div class="code-hint" style="color:#8fd89f;">máš papier z kôlne — zadaj 13-7-2 za sebou</div>'
+          : '<div class="code-hint" style="color:#8a8a92;">tip: kód si treba ešte nájsť — skús kôlňu</div>'}
+      </div>`;
+  } else if (s.finalChoices) {
+    aHTML = `<div class="choices">${s.finalChoices.map((c,i)=>`<button class="choice ${c.danger?'danger':''}" onclick="chooseFinal(${i})"><span class="ico">${c.ico||'►'}</span>${c.txt}</button>`).join('')}</div>`;
+  } else if (s.choices) {
+    aHTML = `<div class="choices">${s.choices.map((c,i)=>{
+      const visited = state.visited[c.go];
+      return `<button class="choice ${c.danger?'danger':''} ${c.back?'back':''} ${visited&&!c.back?'visited':''}" onclick="chooseOption(${i})"><span class="ico">${c.ico||'►'}</span>${c.txt}${visited&&!c.back?'<span class="check">✓ preskúmané</span>':''}</button>`;
+    }).join('')}</div>`;
+  } else if (s.continueLabel) {
+    aHTML = `<div class="next-arrow"><button class="arrow-btn" onclick="goTo('${s.nextScene}')">${s.continueLabel} ▶</button></div>`;
+  }
+
+  const imgHTML = img(s.img, { icon: s.imgIcon, name: s.img, hint: s.imgHint });
+  const revisitBanner = (state.skipMode && s.revisitText)
+    ? `<div class="revisit-note">⏩ už navštívené — dialóg preskočený</div>` : '';
+
+  stage.innerHTML = `
+    <div class="header">
+      <div class="case-title">PRÍPAD Č. 001</div>
+      <div class="scene-num">${state.screen.toUpperCase().replace(/_/g,' ')}</div>
+    </div>
+    <div class="scene-img-wrap">${imgHTML}</div>
+    <div class="convo-section">
+      ${s.header ? `<div class="convo-header">${s.header}</div>` : ''}
+      ${revisitBanner}
+      <div class="dialogue">${dHTML}</div>
+      ${aHTML}
+    </div>
+    <div class="clues-bar">
+      <span class="clues-label">STOPY:</span>
+      <span style="display:flex;gap:7px;flex-wrap:wrap;">${
+        state.clues.length === 0
+          ? '<span style="color:#5a5a62;font-size:12px;font-family:Courier New,monospace;">žiadne</span>'
+          : state.clues.map(c=>`<span class="clue">${c}</span>`).join('')
+      }</span>
+    </div>`;
+}
+
+function renderCombat(s) {
+  const stage = document.getElementById('stage');
+  const imgHTML = img(s.img, { icon: s.imgIcon, name: 'SÚBOJ', hint: s.imgHint });
+  if (state.hp.adela <= 0) { setTimeout(()=>{state.screen='good_ending';render();},1300); }
+  else if (state.hp.emma <= 0) { setTimeout(()=>{state.screen='bad_ending';render();},1300); }
+
+  stage.innerHTML = `
+    <div class="header">
+      <div class="case-title">PRÍPAD Č. 001</div>
+      <div class="scene-num">FINÁLNY SÚBOJ</div>
+    </div>
+    <div class="scene-img-wrap">${imgHTML}</div>
+    <div class="convo-section">
+      <div class="convo-header">— SÚBOJ: EMMA vs ADELA —</div>
+      <div class="combat-stats">
+        <div class="stat-bar"><div class="stat-name emma">EMMA</div><div class="hp-bar"><div class="hp-fill emma" style="width:${state.hp.emma}%"></div></div><div class="hp-text emma">${state.hp.emma} / 100 HP</div></div>
+        <div class="stat-bar"><div class="stat-name adela">ADELA</div><div class="hp-bar"><div class="hp-fill adela" style="width:${state.hp.adela}%"></div></div><div class="hp-text adela">${state.hp.adela} / 100 HP</div></div>
+      </div>
+      <div class="combat-log">${state.combatLog || 'Adela sa rúti vpred. Vyber svoj útok…'}</div>
+      <div class="choices">
+        <button class="choice" onclick="combatAction('quick')"><span class="ico">⚡</span>Rýchly úder</button>
+        <button class="choice" onclick="combatAction('knee')"><span class="ico">🦵</span>Kop do kolena</button>
+        <button class="choice" onclick="combatAction('dodge')"><span class="ico">🌀</span>Vyhnutie + protiútok</button>
+        <button class="choice" onclick="combatAction('taunt')"><span class="ico">😏</span>Psychologický útok (provokácia)</button>
+        <button class="choice" onclick="combatAction('disarm')"><span class="ico">✋</span>Zneškodnenie ruky</button>
+      </div>
+    </div>`;
+}
+
+function combatAction(type) {
+  let log='', emmaDmg=0, adelaDmg=0;
+  if (type==='quick') {
+    if (Math.random()>0.25) { adelaDmg=14+Math.floor(Math.random()*10); log=`Emma vyrazila bleskový úder — Adela ho nestihla zachytiť. (−${adelaDmg} HP)`; }
+    else { emmaDmg=10+Math.floor(Math.random()*8); log=`Adela sa stihla skloniť a vrátila úder. (−${emmaDmg} HP)`; }
+  } else if (type==='knee') {
+    if (Math.random()>0.3) { adelaDmg=20+Math.floor(Math.random()*12); log=`Emmin kop zasiahol Adelino koleno — zavrávorala bolesťou! (−${adelaDmg} HP)`; }
+    else { emmaDmg=12+Math.floor(Math.random()*8); log=`Adela uhla nohou a buchla Emmu lakťom. (−${emmaDmg} HP)`; }
+  } else if (type==='dodge') {
+    if (Math.random()>0.2) { adelaDmg=16+Math.floor(Math.random()*10); emmaDmg=Math.random()>0.7?4:0; log=`Emma sa elegantne uhla a vrátila tvrdý protiúder. (−${adelaDmg} HP${emmaDmg?', sama −'+emmaDmg:''})`; }
+    else { emmaDmg=9; log=`Adela predvídala úhyb a zasiahla Emmu. (−${emmaDmg} HP)`; }
+  } else if (type==='taunt') {
+    const t=[
+      {txt:'"Vždy si bola pomalá, Adela!" — Adela zúrivo zaútočila naslepo a minula. Emma kontruje.',dmg:24},
+      {txt:'"To je všetko?" — Adela stratila hlavu od hnevu a otvorila krytie. Emma udrela.',dmg:22},
+      {txt:'Adela sa nenechala vyprovokovať a využila Emminu chvíľu nepozornosti.',dmg:0,self:14},
+    ];
+    const r=t[Math.floor(Math.random()*t.length)];
+    adelaDmg=r.dmg||0; emmaDmg=r.self||0; log=`${r.txt} (${adelaDmg?'−'+adelaDmg+' HP Adela':'−'+emmaDmg+' HP Emma'})`;
+  } else if (type==='disarm') {
+    if (Math.random()>0.4) { adelaDmg=18+Math.floor(Math.random()*14); log=`Emma chytila Adelinu ruku a vykrútila ju — niečo prasklo. Adela skríkla. (−${adelaDmg} HP)`; }
+    else { emmaDmg=14+Math.floor(Math.random()*8); log=`Adela sa vytrhla a zasiahla Emmu pästou. (−${emmaDmg} HP)`; }
+  }
+  state.hp.emma=Math.max(0,state.hp.emma-emmaDmg);
+  state.hp.adela=Math.max(0,state.hp.adela-adelaDmg);
+  state.combatLog=log; render();
+}
+
+function nextDialogue(){ const s=scenes[state.screen]; if(s.dialogue&&state.dialogueIndex<s.dialogue.length-1){state.dialogueIndex++;render();} }
+function skipDialogue(){ state.skipMode=true; render(); }
+function goTo(k){
+  state.screen=k; state.dialogueIndex=0;
+  const s=scenes[k];
+  state.skipMode = !!(state.visited[k] && s && s.revisitText);
+  if (s) state.visited[k]=true;
+  if(s&&s.addClue&&!state.clues.includes(s.addClue))state.clues.push(s.addClue);
+  if(s&&s.setHasCode)state.hasCode=true;
+  render();
+  window.scrollTo(0,0);
+}
+function chooseOption(i){ goTo(scenes[state.screen].choices[i].go); }
+function chooseFinal(i){ goTo(scenes[state.screen].finalChoices[i].go); }
+function submitCode(){
+  const inp=document.getElementById('code-input'), msg=document.getElementById('code-msg');
+  if(inp.value.trim()===DOOR_CODE){ msg.className='code-msg ok'; msg.textContent='✓ Zámok pípol. Dvere sa otvárajú…'; setTimeout(()=>goTo('door_opening'),1400); }
+  else { msg.className='code-msg err'; msg.textContent='✗ Nesprávny kód.'; inp.value=''; }
+}
+function restart(){
+  state.screen='title'; state.dialogueIndex=0;
+  state.hp={emma:100,adela:100}; state.clues=[];
+  state.hasCode=false; state.combatLog=''; state.visited={}; state.skipMode=false;
+  render();
+}
+
+render();
+</script>
