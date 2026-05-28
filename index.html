@@ -4,110 +4,110 @@
   .game { font-family: var(--font-sans); padding: 0.5rem 0; }
   .frame { background: #1a1a1f; border-radius: var(--border-radius-lg); overflow: hidden; border: 0.5px solid var(--color-border-secondary); }
 
-  .title-screen { background: linear-gradient(180deg, #0a0a14 0%, #1a0a1a 100%); min-height: 480px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1.25rem; position: relative; overflow: hidden; }
-  .title-text { font-family: 'Georgia', serif; font-size: 30px; color: #f0e8d8; text-align: center; letter-spacing: 1px; margin-bottom: 8px; line-height: 1.25; z-index: 1; }
+  .title-screen { background: linear-gradient(180deg, #0a0a14 0%, #1a0a1a 100%); min-height: 500px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1.25rem; position: relative; overflow: hidden; }
+  .title-text { font-family: 'Georgia', serif; font-size: 34px; color: #f0e8d8; text-align: center; letter-spacing: 1px; margin-bottom: 10px; line-height: 1.25; z-index: 1; }
   .title-text .highlight { color: #d4a574; font-style: italic; display: block; }
-  .title-sub { font-family: 'Courier New', monospace; color: #8a8a92; font-size: 13px; letter-spacing: 3px; text-align: center; margin-bottom: 1.5rem; z-index: 1; }
-  .play-btn { background: transparent; border: 2px solid #d4a574; color: #d4a574; padding: 18px 60px; font-family: 'Courier New', monospace; font-size: 18px; letter-spacing: 5px; cursor: pointer; transition: all 0.2s; z-index: 1; border-radius: 8px; font-weight: bold; }
+  .title-sub { font-family: 'Courier New', monospace; color: #9a9aa2; font-size: 15px; letter-spacing: 3px; text-align: center; margin-bottom: 1.5rem; z-index: 1; }
+  .play-btn { background: transparent; border: 2px solid #d4a574; color: #d4a574; padding: 20px 64px; font-family: 'Courier New', monospace; font-size: 21px; letter-spacing: 5px; cursor: pointer; transition: all 0.2s; z-index: 1; border-radius: 8px; font-weight: bold; }
   .play-btn:active { background: #d4a574; color: #1a1a1f; transform: scale(0.97); }
-  .title-tagline { font-family: 'Georgia', serif; font-style: italic; color: #c8c3b8; font-size: 15px; text-align: center; margin: 1.5rem 0; max-width: 340px; line-height: 1.6; z-index: 1; }
+  .title-tagline { font-family: 'Georgia', serif; font-style: italic; color: #ccc7bc; font-size: 18px; text-align: center; margin: 1.5rem 0; max-width: 360px; line-height: 1.6; z-index: 1; }
 
-  .header { background: #0f0f13; padding: 13px 14px; border-bottom: 1px solid #2a2a32; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .case-title { font-family: 'Courier New', monospace; font-size: 13px; color: #d4a574; letter-spacing: 0.5px; font-weight: bold; }
-  .scene-num { font-family: 'Courier New', monospace; font-size: 11px; color: #8a8a92; white-space: nowrap; }
+  .header { background: #0f0f13; padding: 14px 15px; border-bottom: 1px solid #2a2a32; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .case-title { font-family: 'Courier New', monospace; font-size: 15px; color: #d4a574; letter-spacing: 0.5px; font-weight: bold; }
+  .scene-num { font-family: 'Courier New', monospace; font-size: 13px; color: #9a9aa2; white-space: nowrap; }
 
   .stage { color: #e8e6e0; }
   .scene-img-wrap { width: 100%; aspect-ratio: 5 / 3; background: #12121a; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
   .scene-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-  .convo-section { padding: 18px 15px; }
-  .convo-header { font-family: 'Courier New', monospace; font-size: 12px; color: #9a9aa2; letter-spacing: 1.5px; margin-bottom: 1rem; text-align: center; padding-bottom: 10px; border-bottom: 0.5px solid #2a2a32; font-weight: bold; }
-  .revisit-note { font-family: 'Courier New', monospace; font-size: 12px; color: #9a92e8; letter-spacing: 1px; text-align: center; margin-bottom: 0.9rem; padding: 8px 10px; background: rgba(127,119,221,0.10); border: 0.5px dashed #7f77dd; border-radius: var(--border-radius-md); }
-  .dialogue { display: flex; flex-direction: column; gap: 11px; min-height: 70px; }
-  .bubble { padding: 13px 16px; border-radius: var(--border-radius-md); max-width: 95%; font-size: 16.5px; line-height: 1.6; animation: slideIn 0.4s ease-out; }
+  .convo-section { padding: 20px 16px; }
+  .convo-header { font-family: 'Courier New', monospace; font-size: 15px; color: #aaaab2; letter-spacing: 1.5px; margin-bottom: 1.1rem; text-align: center; padding-bottom: 11px; border-bottom: 0.5px solid #2a2a32; font-weight: bold; }
+  .revisit-note { font-family: 'Courier New', monospace; font-size: 14px; color: #a8a0f0; letter-spacing: 1px; text-align: center; margin-bottom: 1rem; padding: 10px 12px; background: rgba(127,119,221,0.10); border: 0.5px dashed #7f77dd; border-radius: var(--border-radius-md); }
+  .dialogue { display: flex; flex-direction: column; gap: 13px; min-height: 80px; }
+  .bubble { padding: 15px 18px; border-radius: var(--border-radius-md); max-width: 96%; font-size: 19px; line-height: 1.55; animation: slideIn 0.4s ease-out; }
   @keyframes slideIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-  .bubble.them { background: rgba(212, 100, 130, 0.14); border-left: 3px solid #d46482; color: #f5dde4; align-self: flex-start; }
-  .bubble.me { background: rgba(212, 165, 116, 0.14); border-right: 3px solid #d4a574; color: #f5e4ce; align-self: flex-end; text-align: right; }
-  .bubble.boy { background: rgba(110, 160, 200, 0.14); border-left: 3px solid #6ea0c8; color: #d8e8f4; align-self: flex-start; }
-  .bubble.thought { background: rgba(127, 119, 221, 0.12); border: 1px dashed #7f77dd; color: #d6d2f8; align-self: flex-end; text-align: right; font-style: italic; }
-  .bubble.muttered { background: rgba(192, 57, 43, 0.12); border: 1px dashed #c0392b; color: #f4b0b0; align-self: flex-start; font-style: italic; font-size: 15px; }
-  .bubble .speaker { font-family: 'Courier New', monospace; font-size: 11px; letter-spacing: 1px; opacity: 0.85; margin-bottom: 4px; display: block; font-weight: bold; }
-  .bubble.them .speaker { color: #e87a98; }
-  .bubble.me .speaker { color: #e0b787; }
-  .bubble.boy .speaker { color: #84b4d8; }
-  .bubble.thought .speaker { color: #9a92e8; }
-  .bubble.muttered .speaker { color: #d65a4a; }
-  .bubble.narration { background: transparent; border: none; color: #d2cdc2; font-style: italic; font-family: 'Georgia', serif; align-self: center; max-width: 100%; text-align: center; font-size: 15.5px; line-height: 1.7; }
-  .bubble.narration.emphatic { color: #f08080; font-style: normal; font-weight: bold; letter-spacing: 2px; font-family: 'Courier New', monospace; font-size: 18px; }
+  .bubble.them { background: rgba(212, 100, 130, 0.14); border-left: 3px solid #d46482; color: #f7e0e7; align-self: flex-start; }
+  .bubble.me { background: rgba(212, 165, 116, 0.14); border-right: 3px solid #d4a574; color: #f7e7d1; align-self: flex-end; text-align: right; }
+  .bubble.boy { background: rgba(110, 160, 200, 0.14); border-left: 3px solid #6ea0c8; color: #dbeaf6; align-self: flex-start; }
+  .bubble.thought { background: rgba(127, 119, 221, 0.12); border: 1px dashed #7f77dd; color: #dad6fa; align-self: flex-end; text-align: right; font-style: italic; }
+  .bubble.muttered { background: rgba(192, 57, 43, 0.12); border: 1px dashed #c0392b; color: #f6b6b6; align-self: flex-start; font-style: italic; font-size: 17px; }
+  .bubble .speaker { font-family: 'Courier New', monospace; font-size: 13px; letter-spacing: 1px; opacity: 0.9; margin-bottom: 5px; display: block; font-weight: bold; }
+  .bubble.them .speaker { color: #ec8aa6; }
+  .bubble.me .speaker { color: #e6c08f; }
+  .bubble.boy .speaker { color: #8cbce0; }
+  .bubble.thought .speaker { color: #a8a0f0; }
+  .bubble.muttered .speaker { color: #dc6454; }
+  .bubble.narration { background: transparent; border: none; color: #d8d3c8; font-style: italic; font-family: 'Georgia', serif; align-self: center; max-width: 100%; text-align: center; font-size: 18px; line-height: 1.65; }
+  .bubble.narration.emphatic { color: #f28888; font-style: normal; font-weight: bold; letter-spacing: 2px; font-family: 'Courier New', monospace; font-size: 21px; }
 
-  .next-arrow { display: flex; justify-content: center; margin-top: 1.2rem; }
-  .arrow-btn { background: rgba(212, 165, 116, 0.12); border: 1.5px solid #d4a574; color: #e0b787; width: 100%; min-height: 58px; padding: 0 16px; border-radius: var(--border-radius-md); cursor: pointer; font-size: 16px; transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: 'Courier New', monospace; letter-spacing: 1px; font-weight: bold; }
+  .next-arrow { display: flex; justify-content: center; margin-top: 1.3rem; }
+  .arrow-btn { background: rgba(212, 165, 116, 0.12); border: 1.5px solid #d4a574; color: #e6c08f; width: 100%; min-height: 62px; padding: 0 16px; border-radius: var(--border-radius-md); cursor: pointer; font-size: 19px; transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: 'Courier New', monospace; letter-spacing: 1px; font-weight: bold; }
   .arrow-btn:active { background: rgba(212, 165, 116, 0.28); transform: scale(0.98); }
-  .skip-btn { background: transparent; border: 1px solid #7f77dd; color: #9a92e8; width: 100%; min-height: 46px; padding: 0 16px; border-radius: var(--border-radius-md); cursor: pointer; font-size: 14px; transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'Courier New', monospace; letter-spacing: 1px; margin-top: 9px; }
+  .skip-btn { background: transparent; border: 1px solid #7f77dd; color: #a8a0f0; width: 100%; min-height: 50px; padding: 0 16px; border-radius: var(--border-radius-md); cursor: pointer; font-size: 16px; transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'Courier New', monospace; letter-spacing: 1px; margin-top: 10px; }
   .skip-btn:active { background: rgba(127,119,221,0.2); }
-  .choices { display: flex; flex-direction: column; gap: 10px; margin-top: 1.2rem; padding-top: 1rem; border-top: 0.5px solid #2a2a32; }
-  .choice { background: rgba(255,255,255,0.05); border: 1px solid rgba(212, 165, 116, 0.35); color: #f0eee8; padding: 16px 15px; border-radius: var(--border-radius-md); cursor: pointer; font-size: 16px; text-align: left; transition: all 0.15s; font-family: inherit; line-height: 1.4; min-height: 58px; display: flex; align-items: center; }
+  .choices { display: flex; flex-direction: column; gap: 11px; margin-top: 1.3rem; padding-top: 1.1rem; border-top: 0.5px solid #2a2a32; }
+  .choice { background: rgba(255,255,255,0.05); border: 1px solid rgba(212, 165, 116, 0.35); color: #f2f0ea; padding: 18px 16px; border-radius: var(--border-radius-md); cursor: pointer; font-size: 19px; text-align: left; transition: all 0.15s; font-family: inherit; line-height: 1.4; min-height: 64px; display: flex; align-items: center; }
   .choice:active { background: rgba(212, 165, 116, 0.18); transform: scale(0.98); }
   .choice.danger { border-color: rgba(192, 57, 43, 0.5); }
   .choice.danger:active { background: rgba(192, 57, 43, 0.14); }
   .choice.back { border-color: rgba(127, 119, 221, 0.5); }
   .choice.back:active { background: rgba(127, 119, 221, 0.16); }
   .choice.visited { opacity: 0.72; }
-  .choice .ico { color: #e0b787; margin-right: 11px; font-weight: bold; flex-shrink: 0; font-size: 17px; }
-  .choice.danger .ico { color: #e87a78; }
-  .choice.back .ico { color: #9a92e8; }
-  .choice .check { margin-left: auto; color: #8fd89f; font-size: 13px; font-family: 'Courier New', monospace; flex-shrink: 0; padding-left: 8px; }
+  .choice .ico { color: #e6c08f; margin-right: 12px; font-weight: bold; flex-shrink: 0; font-size: 20px; }
+  .choice.danger .ico { color: #ec8a88; }
+  .choice.back .ico { color: #a8a0f0; }
+  .choice .check { margin-left: auto; color: #98e0a8; font-size: 14px; font-family: 'Courier New', monospace; flex-shrink: 0; padding-left: 8px; }
 
-  .clues-bar { background: #0f0f13; border-top: 1px solid #2a2a32; padding: 11px 14px; display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
-  .clues-label { font-size: 12px; color: #8a8a92; font-family: 'Courier New', monospace; letter-spacing: 1px; font-weight: bold; }
-  .clue { background: rgba(212, 165, 116, 0.18); color: #e0b787; padding: 5px 11px; border-radius: 12px; font-size: 12.5px; border: 0.5px solid rgba(212, 165, 116, 0.35); animation: pop 0.4s ease; }
+  .clues-bar { background: #0f0f13; border-top: 1px solid #2a2a32; padding: 13px 15px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .clues-label { font-size: 14px; color: #9a9aa2; font-family: 'Courier New', monospace; letter-spacing: 1px; font-weight: bold; }
+  .clue { background: rgba(212, 165, 116, 0.18); color: #e6c08f; padding: 6px 13px; border-radius: 12px; font-size: 14.5px; border: 0.5px solid rgba(212, 165, 116, 0.35); animation: pop 0.4s ease; }
   @keyframes pop { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-  .code-lock { background: rgba(255,255,255,0.04); border: 1.5px solid #d4a574; border-radius: var(--border-radius-md); padding: 20px 15px; margin: 13px 0; text-align: center; }
-  .code-lock-title { font-family: 'Courier New', monospace; color: #e0b787; font-size: 13px; letter-spacing: 2px; margin-bottom: 14px; line-height: 1.5; font-weight: bold; }
-  .code-input { width: 100%; max-width: 240px; height: 58px; background: #0f0f13; border: 1.5px solid #d4a574; color: #e0b787; text-align: center; font-family: 'Courier New', monospace; font-size: 28px; letter-spacing: 10px; padding: 0 10px; border-radius: 8px; margin: 0 auto; display: block; font-weight: bold; }
-  .code-btns { display: flex; gap: 9px; margin-top: 14px; }
-  .code-submit { flex: 1; background: #d4a574; color: #1a1a1f; border: none; min-height: 52px; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: 'Courier New', monospace; letter-spacing: 1px; font-size: 15px; }
+  .code-lock { background: rgba(255,255,255,0.04); border: 1.5px solid #d4a574; border-radius: var(--border-radius-md); padding: 22px 16px; margin: 14px 0; text-align: center; }
+  .code-lock-title { font-family: 'Courier New', monospace; color: #e6c08f; font-size: 16px; letter-spacing: 2px; margin-bottom: 16px; line-height: 1.5; font-weight: bold; }
+  .code-input { width: 100%; max-width: 260px; height: 64px; background: #0f0f13; border: 1.5px solid #d4a574; color: #e6c08f; text-align: center; font-family: 'Courier New', monospace; font-size: 32px; letter-spacing: 10px; padding: 0 10px; border-radius: 8px; margin: 0 auto; display: block; font-weight: bold; }
+  .code-btns { display: flex; gap: 10px; margin-top: 16px; }
+  .code-submit { flex: 1; background: #d4a574; color: #1a1a1f; border: none; min-height: 56px; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: 'Courier New', monospace; letter-spacing: 1px; font-size: 17px; }
   .code-submit:active { transform: scale(0.98); }
-  .code-submit.ghost { background: transparent; color: #9a92e8; border: 1px solid #7f77dd; }
-  .code-msg { font-family: 'Courier New', monospace; font-size: 14px; margin-top: 11px; min-height: 18px; font-weight: bold; }
-  .code-msg.err { color: #e87a78; }
-  .code-msg.ok { color: #8fd89f; }
-  .code-hint { font-size: 13px; margin-top: 11px; font-family: 'Courier New', monospace; }
+  .code-submit.ghost { background: transparent; color: #a8a0f0; border: 1px solid #7f77dd; }
+  .code-msg { font-family: 'Courier New', monospace; font-size: 16px; margin-top: 13px; min-height: 20px; font-weight: bold; }
+  .code-msg.err { color: #ec8a88; }
+  .code-msg.ok { color: #98e0a8; }
+  .code-hint { font-size: 15px; margin-top: 13px; font-family: 'Courier New', monospace; }
 
-  .combat-stats { display: flex; gap: 10px; margin: 13px 0; }
-  .stat-bar { flex: 1; background: rgba(0,0,0,0.35); border-radius: var(--border-radius-md); padding: 11px 11px; }
-  .stat-name { font-family: 'Courier New', monospace; font-size: 12px; letter-spacing: 1px; margin-bottom: 6px; font-weight: bold; }
-  .stat-name.emma { color: #e0b787; }
-  .stat-name.adela { color: #e87a78; }
-  .hp-bar { height: 12px; background: #2a1a1a; border-radius: 6px; overflow: hidden; }
+  .combat-stats { display: flex; gap: 11px; margin: 14px 0; }
+  .stat-bar { flex: 1; background: rgba(0,0,0,0.35); border-radius: var(--border-radius-md); padding: 13px 12px; }
+  .stat-name { font-family: 'Courier New', monospace; font-size: 14px; letter-spacing: 1px; margin-bottom: 7px; font-weight: bold; }
+  .stat-name.emma { color: #e6c08f; }
+  .stat-name.adela { color: #ec8a88; }
+  .hp-bar { height: 14px; background: #2a1a1a; border-radius: 7px; overflow: hidden; }
   .hp-fill { height: 100%; transition: width 0.5s; }
   .hp-fill.emma { background: linear-gradient(90deg, #d4a574, #f0c894); }
   .hp-fill.adela { background: linear-gradient(90deg, #c0392b, #e57373); }
-  .hp-text { font-family: 'Courier New', monospace; font-size: 13px; margin-top: 5px; font-weight: bold; }
-  .hp-text.emma { color: #e0b787; }
-  .hp-text.adela { color: #e87a78; }
-  .combat-log { background: rgba(0,0,0,0.35); border-radius: var(--border-radius-md); padding: 12px 14px; font-size: 15px; font-style: italic; color: #c8c3b8; font-family: Georgia,serif; min-height: 54px; line-height: 1.6; }
+  .hp-text { font-family: 'Courier New', monospace; font-size: 15px; margin-top: 6px; font-weight: bold; }
+  .hp-text.emma { color: #e6c08f; }
+  .hp-text.adela { color: #ec8a88; }
+  .combat-log { background: rgba(0,0,0,0.35); border-radius: var(--border-radius-md); padding: 14px 16px; font-size: 17px; font-style: italic; color: #ccc7bc; font-family: Georgia,serif; min-height: 60px; line-height: 1.55; }
 
-  .ending-screen { padding: 2.5rem 1.5rem; text-align: center; min-height: 480px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ending-screen { padding: 2.5rem 1.5rem; text-align: center; min-height: 500px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .ending-screen.bad { background: linear-gradient(180deg, #1a0a0a 0%, #0a0a0a 100%); }
   .ending-screen.good { background: linear-gradient(180deg, #0a1a14 0%, #0a0a0a 100%); }
-  .ending-stamp { padding: 13px 30px; font-family: 'Courier New', monospace; font-size: 23px; letter-spacing: 4px; transform: rotate(-4deg); margin-bottom: 1.4rem; font-weight: bold; }
-  .ending-stamp.bad { border: 3px solid #c0392b; color: #e57373; }
-  .ending-stamp.good { border: 3px solid #81c784; color: #8fd89f; }
-  .ending-msg { font-family: 'Georgia', serif; font-style: italic; color: #ddd8cc; font-size: 15.5px; line-height: 1.7; margin-bottom: 1.6rem; max-width: 360px; white-space: pre-line; }
-  .restart-btn { background: transparent; border: 1.5px solid #d4a574; color: #e0b787; padding: 16px 36px; font-family: 'Courier New', monospace; font-size: 15px; letter-spacing: 2px; cursor: pointer; border-radius: 8px; min-height: 54px; font-weight: bold; }
+  .ending-stamp { padding: 14px 32px; font-family: 'Courier New', monospace; font-size: 26px; letter-spacing: 4px; transform: rotate(-4deg); margin-bottom: 1.5rem; font-weight: bold; }
+  .ending-stamp.bad { border: 3px solid #c0392b; color: #ec8a88; }
+  .ending-stamp.good { border: 3px solid #81c784; color: #98e0a8; }
+  .ending-msg { font-family: 'Georgia', serif; font-style: italic; color: #e0dbd0; font-size: 18px; line-height: 1.65; margin-bottom: 1.7rem; max-width: 380px; white-space: pre-line; }
+  .restart-btn { background: transparent; border: 1.5px solid #d4a574; color: #e6c08f; padding: 18px 40px; font-family: 'Courier New', monospace; font-size: 17px; letter-spacing: 2px; cursor: pointer; border-radius: 8px; min-height: 58px; font-weight: bold; }
   .restart-btn:active { background: #d4a574; color: #1a1a1f; }
 
-  .img-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; background: linear-gradient(135deg, #1a1a26 0%, #0f0f1a 100%); padding: 1rem; text-align: center; }
-  .img-placeholder .ph-icon { font-size: 42px; opacity: 0.55; }
-  .img-placeholder .ph-name { font-family: 'Courier New', monospace; color: #e0b787; font-size: 14px; letter-spacing: 1.5px; font-weight: bold; }
-  .img-placeholder .ph-hint { font-family: 'Courier New', monospace; color: #8a8a92; font-size: 11.5px; letter-spacing: 0.5px; max-width: 90%; line-height: 1.5; }
-  .img-placeholder .ph-size { font-family: 'Courier New', monospace; color: #5a5a62; font-size: 10.5px; margin-top: 4px; }
+  .img-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(135deg, #1a1a26 0%, #0f0f1a 100%); padding: 1rem; text-align: center; }
+  .img-placeholder .ph-icon { font-size: 46px; opacity: 0.55; }
+  .img-placeholder .ph-name { font-family: 'Courier New', monospace; color: #e6c08f; font-size: 16px; letter-spacing: 1.5px; font-weight: bold; }
+  .img-placeholder .ph-hint { font-family: 'Courier New', monospace; color: #9a9aa2; font-size: 13px; letter-spacing: 0.5px; max-width: 90%; line-height: 1.5; }
+  .img-placeholder .ph-size { font-family: 'Courier New', monospace; color: #6a6a72; font-size: 12px; margin-top: 5px; }
 </style>
 
 <div class="game">
-  <h2 class="sr-only">Detektívka strateného chlapca</h2>
+  <h2 class="sr-only">Detektívka strateného chlapca — mystery hra s veľkým písmom pre telefón.</h2>
   <div class="frame" id="frame"><div id="stage"></div></div>
 </div>
 
@@ -115,7 +115,7 @@
 // ╔══════════════════════════════════════════════════════════╗
 // ║  🖼️  SEM VLOŽ SVOJE VLASTNÉ OBRÁZKY                       ║
 // ║  VŠETKY obrázky: 800 × 480 px (pomer 5:3, JPG)            ║
-// ║  POZOR: použi PRIAMY link na obrázok (i.imgur.com/....jpg)║
+// ║  POZOR: použi PRIAMY link (i.imgur.com/....jpg),          ║
 // ║  nie link na album/stránku!                               ║
 // ╚══════════════════════════════════════════════════════════╝
 const customImages = {
@@ -400,7 +400,7 @@ function render() {
     const i = img('declined_ending', { icon: '🌧️', name: 'KONIEC', hint: 'po odmietnutí' });
     stage.innerHTML = `
       <div class="ending-screen bad">
-        <div class="scene-img-wrap" style="margin-bottom:1.4rem;border-radius:var(--border-radius-md);">${i}</div>
+        <div class="scene-img-wrap" style="margin-bottom:1.5rem;border-radius:var(--border-radius-md);">${i}</div>
         <div class="ending-stamp bad">KONIEC HRY</div>
         <div class="ending-msg">Obrazovka stmavla.\n\nŽena bez slova prikývla a zmizla v daždi.\nPríbeh, ktorý mohol byť, sa nikdy nezačal.</div>
         <button class="restart-btn" onclick="restart()">↻ Hrať znovu</button>
@@ -411,7 +411,7 @@ function render() {
     const i = img('bad_ending', { icon: '💀', name: 'PORAZENÁ', hint: 'Emma prehrala' });
     stage.innerHTML = `
       <div class="ending-screen bad">
-        <div class="scene-img-wrap" style="margin-bottom:1.4rem;border-radius:var(--border-radius-md);">${i}</div>
+        <div class="scene-img-wrap" style="margin-bottom:1.5rem;border-radius:var(--border-radius-md);">${i}</div>
         <div class="ending-stamp bad">PORAZENÁ</div>
         <div class="ending-msg">Adela bola tentoraz rýchlejšia.\n\nEmma klesla k zemi. Ale Emma sa nikdy nevzdáva nadlho…\n\nSkús to znova.</div>
         <button class="restart-btn" onclick="restart()">↻ Skúsiť znova</button>
@@ -422,7 +422,7 @@ function render() {
     const i = img('good_ending', { icon: '🏆', name: 'VÍŤAZSTVO', hint: 'Emma víťazí, Tomáš zachránený' });
     stage.innerHTML = `
       <div class="ending-screen good">
-        <div class="scene-img-wrap" style="margin-bottom:1.4rem;border-radius:var(--border-radius-md);">${i}</div>
+        <div class="scene-img-wrap" style="margin-bottom:1.5rem;border-radius:var(--border-radius-md);">${i}</div>
         <div class="ending-stamp good">EMMA VYHRALA</div>
         <div class="ending-msg">Adela padla na zem.\n\n"Moja mrštnosť zvíťazila nad tvojou váhou. Vždy si bola nemotorná," povedala Emma.\n\n"Aj tak… mám väčšie cecky…" vydýchla Adela naposledy.\n\nTomáš sa pozrel na Emmu: "Emmi… ty si moja hrdinka. Už nikdy ťa nezradím."\n\nEmma sa naňho pozrela chladne: "To by som ti radila."\n\nEmma vyhrala. Veď ona vždy vyhrá.</div>
         <button class="restart-btn" onclick="restart()">↻ Hrať znovu</button>
@@ -471,8 +471,8 @@ function render() {
           <button class="code-submit ghost" onclick="goTo('${s.codeBack}')">SPÄŤ</button>
         </div>
         ${state.hasCode
-          ? '<div class="code-hint" style="color:#8fd89f;">máš papier z kôlne — zadaj 13-7-2 za sebou</div>'
-          : '<div class="code-hint" style="color:#8a8a92;">tip: kód si treba ešte nájsť — skús kôlňu</div>'}
+          ? '<div class="code-hint" style="color:#98e0a8;">máš papier z kôlne — zadaj 13-7-2 za sebou</div>'
+          : '<div class="code-hint" style="color:#9a9aa2;">tip: kód si treba ešte nájsť — skús kôlňu</div>'}
       </div>`;
   } else if (s.finalChoices) {
     aHTML = `<div class="choices">${s.finalChoices.map((c,i)=>`<button class="choice ${c.danger?'danger':''}" onclick="chooseFinal(${i})"><span class="ico">${c.ico||'►'}</span>${c.txt}</button>`).join('')}</div>`;
@@ -503,9 +503,9 @@ function render() {
     </div>
     <div class="clues-bar">
       <span class="clues-label">STOPY:</span>
-      <span style="display:flex;gap:7px;flex-wrap:wrap;">${
+      <span style="display:flex;gap:8px;flex-wrap:wrap;">${
         state.clues.length === 0
-          ? '<span style="color:#5a5a62;font-size:12px;font-family:Courier New,monospace;">žiadne</span>'
+          ? '<span style="color:#6a6a72;font-size:14px;font-family:Courier New,monospace;">žiadne</span>'
           : state.clues.map(c=>`<span class="clue">${c}</span>`).join('')
       }</span>
     </div>`;
